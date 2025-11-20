@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>كوره و بس - البداية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="brand">كوره و بس ⚽</h1>
+
+    <!-- التبويبات -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="signup">👤 إنشاء حساب</button>
+      <button class="tab-btn" data-tab="login">🔑 تسجيل الدخول</button>
+    </div>
+
+    <!-- إنشاء حساب -->
+    <form id="signupForm" class="tab-content active">
+      <div class="field">
+        <span class="icon">👤</span>
+        <input type="text" id="firstName" placeholder=" " required>
+        <label for="firstName">الاسم</label>
+      </div>
+      <div class="field">
+        <span class="icon">👥</span>
+        <input type="text" id="lastName" placeholder=" " required>
+        <label for="lastName">اسم العائلة</label>
+      </div>
+      <div class="field">
+        <span class="icon">🎮</span>
+        <input type="text" id="gameName" placeholder=" " required minlength="3">
+        <label for="gameName">اسمك في اللعبة (مميز)</label>
+      </div>
+      <div class="field">
+        <span class="icon">🔒</span>
+        <input type="password" id="password" placeholder=" " required minlength="6">
+        <label for="password">كلمة المرور</label>
+      </div>
+      <button type="submit" class="btn primary">إنشاء الحساب</button>
+      <div id="signupMsg"></div>
+    </form>
+
+    <!-- تسجيل الدخول -->
+    <form id="loginForm" class="tab-content">
+      <div class="field">
+        <span class="icon">🎮</span>
+        <input type="text" id="loginGameName" placeholder=" " required>
+        <label for="loginGameName">اسمك في اللعبة</label>
+      </div>
+      <div class="field">
+        <span class="icon">🔒</span>
+        <input type="password" id="loginPassword" placeholder=" " required>
+        <label for="loginPassword">كلمة المرور</label>
+      </div>
+      <button type="submit" class="btn primary">تسجيل الدخول</button>
+      <div id="loginMsg"></div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+

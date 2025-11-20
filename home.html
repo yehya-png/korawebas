@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>كوره و بس - الصفحة الرئيسية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- زر تسجيل الخروج -->
+  <button id="logoutBtn" class="logout-btn">تسجيل الخروج</button>
+
+  <!-- صورة الحساب -->
+  <div class="profile-icon" id="profileIcon">
+    <img id="profileImage" src="images/default-avatar.jpeg" alt="صورة اللاعب">
+  </div>
+
+  <!-- أيقونة النقاط في منتصف أعلى الصفحة -->
+  <div class="points-badge" id="pointsBadge">0 ⭐</div>
+
+  <!-- نافذة الحساب -->
+  <div class="profile-panel" id="profilePanel">
+    <h2>👤 بيانات الحساب</h2>
+    <p><strong>الاسم:</strong> <span id="fullName"></span></p>
+    <p><strong>اسم اللعبة:</strong> <span id="gameName"></span></p>
+    <p><strong>المعرّف:</strong> <span id="userId"></span></p>
+    <p><strong>عدد المباريات:</strong> <span id="matchCount">0</span></p>
+    <p><strong>المستوى:</strong> <span id="level">مبتدئ</span></p>
+    <p><strong>النقاط:</strong> <span id="points">0</span></p>
+  </div>
+
+  <!-- شريط البحث -->
+  <div class="search-bar">
+    <input type="text" id="searchFriend" placeholder="🔍 اكتب معرّف الصديق لإضافته (ID)" />
+    <button id="addFriendBtn" class="btn secondary">➕ إضافة</button>
+  </div>
+
+  <!-- تخطيط الصفحة -->
+  <div class="layout">
+    <!-- قائمة الأصدقاء -->
+    <aside class="friends-section">
+      <h2>🤝 الأصدقاء</h2>
+      <ul id="friendsList"></ul>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <h2>📢 التحديات والأسئلة</h2>
+
+      <div class="challenge-card">
+        <h3>🎮 تحدي سريع (10 أسئلة / دقيقة)</h3>
+        <div class="challenge-actions">
+          <button id="playRandomBtn" class="btn primary">عشوائي</button>
+          <button id="playWithFriendBtn" class="btn primary">مع صديق</button>
+        </div>
+      </div>
+
+      <!-- غرفة التحدي -->
+      <section class="challenge-room" id="challengeRoom" aria-hidden="true">
+        <div class="players-bar">
+          <div class="player left">
+            <div class="avatar"><span>👤</span></div>
+            <div class="meta">
+              <div class="name" id="playerLeftName">أنا</div>
+              <div class="score">النقاط: <span id="playerLeftScore">0</span></div>
+            </div>
+          </div>
+          <div class="timer">⏱️ <span id="timer">60</span> ثانية</div>
+          <div class="player right">
+            <div class="meta">
+              <div class="name" id="playerRightName">الخصم</div>
+              <div class="score">النقاط: <span id="playerRightScore">0</span></div>
+            </div>
+            <div class="avatar"><span>👤</span></div>
+          </div>
+        </div>
+
+        <div class="question-area">
+          <div class="difficulty" id="difficultyBadge">—</div>
+          <h3 class="question" id="questionText">السؤال سيظهر هنا</h3>
+          <div class="choices" id="choices"></div>
+        </div>
+      </section>
+
+      <!-- نتيجة التحدي -->
+      <div class="result-modal" id="resultModal" aria-hidden="true">
+        <div class="result-card">
+          <h3 id="resultTitle">النتيجة</h3>
+          <p id="resultDetails"></p>
+          <button id="closeResultBtn" class="btn secondary">إغلاق</button>
+          <audio id="winSound" src="sounds/win.mp3" preload="auto"></audio>
+        </div>
+      </div>
+
+      <!-- نافذة دعوة صديق -->
+      <div class="invite-modal" id="inviteModal" aria-hidden="true">
+        <div class="invite-card">
+          <h3>اختر صديقًا متصلًا</h3>
+          <ul id="onlineFriendsList"></ul>
+          <button id="closeInviteBtn" class="btn secondary">إلغاء</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- سكربتات -->
+  <script src="questions.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
